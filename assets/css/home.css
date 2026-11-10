@@ -609,3 +609,8 @@
 @media (max-width: 760px) {
   .nrow { grid-template-columns: 1fr; gap: 8px; }
 }
+
+/* 공지사항 — 웰컴 쿠폰 세 줄 (10.21_1 피드백 02) */
+.evlist__coupons { margin: 16px 0 14px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.evlist__coupons li { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-70); }
+.evlist__coupons b { font-family: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--ink); }

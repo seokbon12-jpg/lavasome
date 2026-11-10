@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- 신규회원 웰컴 쿠폰 이미지 원본 (메인 배너 3번 · 소식 카드 · 공지사항에 쓰는 사진)
+     금액·조건이 바뀌면 아래 숫자만 고치고 다시 찍는다:
+       node tools/render-coupon.mjs   → assets/img/event/welcome-coupon.jpg (1600×1400)
+                                         assets/img/event/welcome-coupon-card.jpg (쿠폰만, 소식 카드용)
+     배너에서 가로·세로로 잘려도 쿠폰이 보이도록 가운데 정사각 안에만 내용을 둔다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Serif+KR:wght@300;400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  @font-face { font-family: "Pretendard"; font-weight: 400; src: url("../v2/fonts/Pretendard-Regular.subset.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 500; src: url("../v2/fonts/Pretendard-Medium.subset.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1400px; }
+  body {
+    display: grid; place-items: center; overflow: hidden;
+    background:
+      radial-gradient(70% 60% at 50% 46%, #FBF8F2 0%, #F1ECE3 62%, #E9E3D8 100%);
+    font-family: "Pretendard", sans-serif; color: #222745;
+  }
+  /* 창으로 들어오는 오후 햇빛 — 쿠폰 위로 옅은 빛줄기 */
+  body::before {
+    content: ""; position: absolute; inset: -20%;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 140px, rgba(255,255,255,.35) 140px 220px, rgba(255,255,255,0) 220px 380px);
+    filter: blur(28px); opacity: .7;
+  }
+  .stage { position: relative; width: 1100px; text-align: center; transform: scale(.94); }
+  .logo { width: 180px; margin: 0 auto 26px; display: block; }
+  .eyebrow { font: 500 20px/1 "IBM Plex Mono", monospace; letter-spacing: .32em; color: #A48360; }
+  h1 { margin-top: 26px; font: 300 64px/1.25 "Noto Serif KR", serif; letter-spacing: -.03em; }
+  h1 b { font-weight: 400; color: #86694A; }
+  .tickets { display: flex; justify-content: center; gap: 34px; margin-top: 70px; }
+  .t {
+    position: relative; width: 330px; padding: 46px 20px 40px; border-radius: 22px;
+    background: #FFFFFF; box-shadow: 0 30px 60px rgba(60, 48, 30, .14), 0 2px 0 rgba(255,255,255,.8) inset;
+  }
+  .t:nth-child(1) { transform: rotate(-4deg) translateY(18px); }
+  .t:nth-child(3) { transform: rotate(4deg) translateY(18px); background: #222745; color: #F4EFE6; }
+  /* 절취선 + 양쪽 홈 */
+  .t::before, .t::after {
+    content: ""; position: absolute; top: 66%; width: 34px; height: 34px; border-radius: 50%;
+    background: #EEE8DE;
+  }
+  .t::before { left: -17px; } .t::after { right: -17px; }
+  .t i { position: absolute; left: 26px; right: 26px; top: calc(66% + 16px); border-top: 2px dashed rgba(164, 131, 96, .45); }
+  .t small { display: block; font-size: 23px; letter-spacing: -.01em; opacity: .85; }
+  .t strong { display: block; margin-top: 16px; font: 300 96px/1 "Cormorant Garamond", serif; color: #A48360; }
+  .t:nth-child(3) strong { color: #D9BE97; }
+  .t strong span { font: 400 30px/1 "Noto Serif KR", serif; margin-left: 4px; }
+  .t em { display: block; margin-top: 64px; font-style: normal; font-size: 21px; opacity: .78; }
+  .note { margin-top: 74px; font-size: 24px; letter-spacing: .02em; color: #6D655B; }
+  /* 카드용(소식 카드 · 위에 제목이 얹힘): 쿠폰만, 위쪽에 */
+  .card body, html.card body { place-items: start center; padding-top: 170px; }
+  html.card .logo, html.card .eyebrow, html.card h1, html.card .note { display: none; }
+  html.card .tickets { margin-top: 0; transform: scale(1.12); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <img class="logo" src="../assets/img/brand/lavasome-logo.png" alt="">
+    <p class="eyebrow">WELCOME COUPON</p>
+    <h1>신규회원 최대 <b>30,000원</b> 웰컴 혜택</h1>
+    <div class="tickets">
+      <div class="t"><small>신규가입 쿠폰</small><strong>5,000<span>원</span></strong><i></i><em>신규회원 전용</em></div>
+      <div class="t"><small>쇼핑 쿠폰</small><strong>10,000<span>원</span></strong><i></i><em>50,000원 이상 구매 시</em></div>
+      <div class="t"><small>BIG 쿠폰</small><strong>15,000<span>원</span></strong><i></i><em>100,000원 이상 구매 시</em></div>
+    </div>
+    <p class="note">라바섬 공식몰 전 제품 사용 가능</p>
+  </div>
+</body>
+</html>

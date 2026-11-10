@@ -62,7 +62,7 @@
      피드백(2026.10.13): 이벤트·프로모션이 많지 않아 별도 메뉴 대신 공지사항 안에서
      "이벤트 · 프로모션 / 공지사항" 으로 나눠 전한다. 글이 늘면 li 를 위에 추가한다.
      카페24로 옮기면 게시판(board_no=1 공지사항)의 분류 기능으로 대체.
-     ⚠️ 10월 세일 기간·할인율, 신규회원 쿠폰 금액·조건은 확정되면 채울 것. -->
+     쿠폰 금액·조건은 공식몰 웰컴 쿠폰(2026.10 확인) 기준. -->
 <main id="main" class="brand" tabindex="-1">
 
   <section class="nhero">
@@ -80,28 +80,27 @@
         <button class="chip" type="button" data-filter="event" aria-pressed="false">이벤트 &middot; 프로모션</button>
         <button class="chip" type="button" data-filter="notice" aria-pressed="false">공지사항</button>
       </div>
-      <p class="prods__count" aria-live="polite"><b data-filter-count>3</b>개 글</p>
+      <p class="prods__count" aria-live="polite"><b data-filter-count>2</b>개 글</p>
 
       <ul class="evlist" role="list">
-        <li class="evlist__it evlist__it--wide" id="october-sale" data-cat="event">
-          <figure class="evlist__fig"><img src="assets/img/event/october-sale.jpg" alt="10월 세일 — 라바섬 쇼핑백을 든 사람" loading="lazy" decoding="async"></figure>
+        <!-- (10.21_1 피드백 02) 10월 세일 종료 → 진행 중인 신규회원 쿠폰을 대표 글로.
+             이벤트가 바뀌면 이 li 하나를 새 이벤트 내용으로 바꾸거나, 위에 같은 모양의 li 를 추가한다. -->
+        <li class="evlist__it evlist__it--wide" id="welcome-coupon" data-cat="event">
+          <figure class="evlist__fig"><img src="assets/img/event/welcome-coupon.jpg" alt="신규회원 웰컴 쿠폰 — 5,000원 · 10,000원 · 15,000원" loading="lazy" decoding="async"></figure>
           <div>
-            <b><span class="evlist__state">진행 중</span> Event &middot; October Sale</b>
-            <h2>10월, 라바섬 시즌 세일</h2>
-            <p>10월 한 달 동안 라바섬 공식몰에서 할인 혜택을 드립니다.</p>
-            <p class="evlist__go"><a class="link-arrow" href="https://lavasome.co.kr/" target="_blank" rel="noopener">공식몰에서 보기 &rarr;</a></p>
-            <time>2026. 10 &middot; <span data-placeholder>기간 · 할인율 확정 후 기재</span></time>
-          </div>
-        </li>
-        <li class="nrow" id="welcome-coupon" data-cat="event">
-          <span class="nrow__cat">이벤트 &middot; 프로모션</span>
-          <div>
-            <h2><span class="evlist__state">진행 중</span> 신규회원 가입 쿠폰</h2>
-            <p>라바섬 공식몰에 처음 가입하시면 첫 구매에 쓸 수 있는 쿠폰을 드립니다. <span data-placeholder>쿠폰 금액 · 사용 조건 기재</span></p>
+            <b><span class="evlist__state">진행 중</span> Event &middot; Welcome Coupon</b>
+            <h2>신규회원 최대 30,000원 웰컴 혜택</h2>
+            <p>라바섬 공식몰에 처음 가입하시면 세 가지 쿠폰을 드립니다.</p>
+            <ul class="evlist__coupons" role="list">
+              <li><b>신규가입 쿠폰 5,000원</b> 신규회원 전용</li>
+              <li><b>쇼핑 쿠폰 10,000원</b> 50,000원 이상 구매 시</li>
+              <li><b>BIG 쿠폰 15,000원</b> 100,000원 이상 구매 시</li>
+            </ul>
+            <p>라바섬 공식몰 전 제품에 사용할 수 있습니다.</p>
             <p class="evlist__go"><a class="link-arrow" href="https://lavasome.co.kr/member/join.html" target="_blank" rel="noopener">회원가입 하기 &rarr;</a></p>
           </div>
-          <time>2026.10</time>
         </li>
+
         <li class="nrow" id="shipping" data-cat="notice">
           <span class="nrow__cat">공지사항</span>
           <div>
