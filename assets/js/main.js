@@ -117,7 +117,7 @@
   var track = sc && sc.querySelector('.scroller__track');
   if (sc) {
     sc.setAttribute('role', 'region');
-    sc.setAttribute('aria-label', '후기와 이야기');
+    sc.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Reviews and stories' : '후기와 이야기');
   }
   if (track && !reduced) {
     var originals = [].slice.call(track.children);

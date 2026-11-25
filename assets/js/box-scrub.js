@@ -64,8 +64,11 @@
     urls = injected[set.dir];
   } else {
     urls = [];
+    // 프레임 경로는 이 스크립트 위치 기준 — 영문판(en/)처럼 한 단계 아래 페이지에서도 맞게
+    var me = document.querySelector('script[src*="box-scrub"]');
+    var base = me ? new URL('../img/box/', me.src).href : 'assets/img/box/';
     for (var i = 1; i <= set.count; i++) {
-      urls.push('assets/img/box/' + set.dir + '/' +
+      urls.push(base + set.dir + '/' +
         (i < 10 ? '00' : i < 100 ? '0' : '') + i + '.webp');
     }
   }

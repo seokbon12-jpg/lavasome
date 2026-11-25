@@ -46,7 +46,7 @@
         b.type = 'button';
         b.className = 'mv__seg';
         b.setAttribute('role', 'tab');
-        b.setAttribute('aria-label', (n + 1) + '번 슬라이드');
+        b.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Slide ' + (n + 1) : (n + 1) + '번 슬라이드');
         b.innerHTML = '<i></i>';
         b.addEventListener('click', (function (k) { return function () { go(k); }; })(n));
         bar.appendChild(b);

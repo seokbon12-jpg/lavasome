@@ -54,19 +54,22 @@
   .card body, html.card body { place-items: start center; padding-top: 170px; }
   html.card .logo, html.card .eyebrow, html.card h1, html.card .note { display: none; }
   html.card .tickets { margin-top: 0; transform: scale(1.12); }
+  html[lang="en"] h1 { font-size: 54px; }
+  html[lang="en"] .t strong span { font: 400 22px/1 "Cormorant Garamond", serif; letter-spacing: .08em; margin-left: 8px; }
 </style>
 </head>
 <body>
   <div class="stage">
     <img class="logo" src="../assets/img/brand/lavasome-logo.png" alt="">
     <p class="eyebrow">WELCOME COUPON</p>
-    <h1>신규회원 최대 <b>30,000원</b> 웰컴 혜택</h1>
+    <!-- data-en: 영문판 이미지(-en.jpg)에 들어갈 문구. 국문을 고치면 같이 고친다 -->
+    <h1 data-en="Welcome benefits for new members, up to &lt;b&gt;KRW 30,000&lt;/b&gt;">신규회원 최대 <b>30,000원</b> 웰컴 혜택</h1>
     <div class="tickets">
-      <div class="t"><small>신규가입 쿠폰</small><strong>5,000<span>원</span></strong><i></i><em>신규회원 전용</em></div>
-      <div class="t"><small>쇼핑 쿠폰</small><strong>10,000<span>원</span></strong><i></i><em>50,000원 이상 구매 시</em></div>
-      <div class="t"><small>BIG 쿠폰</small><strong>15,000<span>원</span></strong><i></i><em>100,000원 이상 구매 시</em></div>
+      <div class="t"><small data-en="Sign-up coupon">신규가입 쿠폰</small><strong data-en="5,000&lt;span&gt;KRW&lt;/span&gt;">5,000<span>원</span></strong><i></i><em data-en="New members only">신규회원 전용</em></div>
+      <div class="t"><small data-en="Shopping coupon">쇼핑 쿠폰</small><strong data-en="10,000&lt;span&gt;KRW&lt;/span&gt;">10,000<span>원</span></strong><i></i><em data-en="Orders of KRW 50,000+">50,000원 이상 구매 시</em></div>
+      <div class="t"><small data-en="BIG coupon">BIG 쿠폰</small><strong data-en="15,000&lt;span&gt;KRW&lt;/span&gt;">15,000<span>원</span></strong><i></i><em data-en="Orders of KRW 100,000+">100,000원 이상 구매 시</em></div>
     </div>
-    <p class="note">라바섬 공식몰 전 제품 사용 가능</p>
+    <p class="note" data-en="Valid on all products at the LAVASOME official store">라바섬 공식몰 전 제품 사용 가능</p>
   </div>
 </body>
 </html>

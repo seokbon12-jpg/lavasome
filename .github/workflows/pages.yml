@@ -45,6 +45,9 @@ jobs:
           done
           mkdir -p _site/assets/img/box
           cp -r assets/img/box/desktop assets/img/box/mobile _site/assets/img/box/
+          # 영어 버전 — /en/ (tools/build-en.py 로 국문 페이지에서 생성)
+          mkdir -p _site/en
+          cp en/*.html _site/en/
           # 메인 v2 시안 — /v2/ 로 확인. 캡처·문서는 빼고 페이지가 쓰는 파일만
           mkdir -p _site/v2
           cp v2/index.html _site/v2/
