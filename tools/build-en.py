@@ -19,14 +19,13 @@ IMG_SWAP = {
     'assets/img/event/welcome-coupon-card.jpg': 'assets/img/event/welcome-coupon-card-en.jpg',
 }
 
+GLOBE = '<svg class="lang-sw__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+
 def lang_menu(page):
-    return f'''<details class="lang" data-lang>
-        <summary class="lang__btn" aria-label="Choose country / language, current: Global / English">Global/English<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
-        <ul class="lang__list" role="list">
-          <li><a href="../{page}" hreflang="ko" lang="ko">한국 / 한국어</a></li>
-          <li><a href="{page}" aria-current="true">Global / English</a></li>
-        </ul>
-      </details>'''
+    # 국문 페이지의 언어 전환(지구본 + KO / EN)을 영문 기준으로 바꾼다
+    return (f'<nav class="lang-sw" aria-label="Language / 언어">\n        {GLOBE}\n'
+            f'        <a href="../{page}" lang="ko" hreflang="ko" title="한국어">KO</a>\n'
+            f'        <a href="{page}" lang="en" hreflang="en" aria-current="true" title="English">EN</a>\n      </nav>')
 
 missing = {}
 
@@ -56,7 +55,7 @@ for page in PAGES:
     s = open(os.path.join(ROOT, page), encoding='utf-8').read()
     s = re.sub(r'<!--.*?-->\n?', '', s, flags=re.S)                     # 국문 작업 메모는 뺀다
     s = s.replace('<html lang="ko">', '<html lang="en">')
-    s = re.sub(r'<details class="lang" data-lang>.*?</details>', lang_menu(page), s, flags=re.S)
+    s = re.sub(r'<nav class="lang-sw".*?</nav>', lambda m: lang_menu(page), s, flags=re.S)
     for a, b in IMG_SWAP.items():
         s = s.replace(a, b)
     # 스크립트·스타일 안은 건드리지 않고 나머지만 번역

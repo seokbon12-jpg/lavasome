@@ -19,8 +19,8 @@ ASSET_BASE = 'https://seokbon12-jpg.github.io/lavasome/'
 # 국문↔영문 전환 링크가 가리킬 쇼핑몰 주소.
 #   미리보기(복사본 확인용): KR_BASE=/skin-skin20 EN_BASE=/shop2/skin-skin21 python3 tools/build-cafe24.py
 #   대표 디자인 적용 후:      기본값 그대로(국문 /, 영문 /shop2)
-KR_BASE = os.environ.get('KR_BASE', '')
-EN_BASE = os.environ.get('EN_BASE', '/shop2')
+KR_BASE = os.environ.get('KR_BASE', 'https://lavasome.co.kr')
+EN_BASE = os.environ.get('EN_BASE', 'https://lavasomest01.cafe24.com/shop2')
 PAGES = ['index.html', 'brand.html', 'news.html', 'notice.html', 'products.html', 'faq.html', 'event.html']
 PAGE_RE = '|'.join(re.escape(p[:-5]) for p in PAGES)
 
@@ -60,20 +60,21 @@ def convert(src, lang):
     s = re.sub(r'(srcset=")([^"]+)"', lambda m: m.group(1) + re.sub(r'(^|,\s*)(?:\.\./)?((?:assets|detail)/)', lambda k: k.group(1) + ASSET_BASE + k.group(2), m.group(2)) + '"', s)
     s = re.sub(r"url\((['\"]?)(?:\.\./)?((?:assets|detail)/)", lambda m: 'url(' + m.group(1) + ASSET_BASE + m.group(2), s)
 
-    # 2) 페이지 링크
-    if lang == 'kr':
-        s = re.sub(rf'(href="|url=)en/({PAGE_RE})\.html(#[^"]*)?', lambda m: m.group(1) + page_url(other, m.group(2), m.group(3) or ''), s)
-    else:
-        s = re.sub(rf'(href="|url=)\.\./({PAGE_RE})\.html(#[^"]*)?', lambda m: m.group(1) + page_url(other, m.group(2), m.group(3) or ''), s)
-    # 같은 쇼핑몰 안의 링크는 상대 경로로 둔다 — 미리보기(/skin-skinNN/)에서도, 대표 디자인이 된 뒤(/)에도 맞는다
-
     # 2-1) 공식몰 링크 → 이 쇼핑몰(국문 /, 영문 /shop2/) 기준. 상품은 번호로 연결해 언어별 상품 페이지가 뜨게 한다
+    # (언어 전환 링크보다 먼저 바꿔야 한다 — 국문몰 주소가 lavasome.co.kr 이라 뒤에서 바꾸면 전환 링크까지 바뀐다)
     shop = '/' if lang == 'kr' else '/shop2/'
     s = re.sub(r'https://lavasome\.co\.kr/product/search\.html\?keyword=%EA%B8%80%EB%A3%A8%ED%83%80%ED%8B%B0%EC%98%A8', f'{shop}product/detail.html?product_no={GLUTATHIONE_20K}', s)
     s = re.sub(r'https://lavasome\.co\.kr/product/[^"]*?/(\d+)/', lambda m: f'{shop}product/detail.html?product_no={m.group(1)}', s)
     s = s.replace('https://lavasome.co.kr/', shop)
     # 홈 제품 카드의 글루타티온 20K → 상품 페이지(91)
     s = s.replace('<a class="pcar__card" href="products.html#glutathione-20k">', f'<a class="pcar__card" href="{shop}product/detail.html?product_no={GLUTATHIONE_20K}">')
+
+    # 2) 페이지 링크
+    if lang == 'kr':
+        s = re.sub(rf'(href="|url=)en/({PAGE_RE})\.html(#[^"]*)?', lambda m: m.group(1) + page_url(other, m.group(2), m.group(3) or ''), s)
+    else:
+        s = re.sub(rf'(href="|url=)\.\./({PAGE_RE})\.html(#[^"]*)?', lambda m: m.group(1) + page_url(other, m.group(2), m.group(3) or ''), s)
+    # 같은 쇼핑몰 안의 링크는 상대 경로로 둔다 — 미리보기(/skin-skinNN/)에서도, 대표 디자인이 된 뒤(/)에도 맞는다
 
     # 3) 마이페이지 · 장바구니 → 카페24 기본 페이지
     my, cart = UTIL[lang]
