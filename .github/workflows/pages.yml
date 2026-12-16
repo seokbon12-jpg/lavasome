@@ -52,6 +52,10 @@ jobs:
           mkdir -p _site/v2
           cp v2/index.html _site/v2/
           cp -r v2/css v2/js v2/img v2/fonts _site/v2/
+          # 디자인 업그레이드 v3 — /v3/ (작업용 _template.html, DESIGN.md 는 빼고)
+          mkdir -p _site/v3
+          find v3 -maxdepth 1 -name '*.html' ! -name '_template.html' -exec cp {} _site/v3/ \;
+          cp -r v3/assets v3/media _site/v3/
           echo "배포 용량: $(du -sh _site | cut -f1)"
 
       # Pages 자체를 켜는 건 이 워크플로가 못 한다. GITHUB_TOKEN 에는

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제품 — LAVASOME</title>
+<meta name="description" content="라바섬의 전체 제품. 앰플부터 클렌저, 선케어까지 제주에서 찾은 원료를 피부 과학으로 완성했습니다.">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="icon" href="media/emblem-d.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v3.css">
+<link rel="stylesheet" href="assets/products.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <a class="hdr__logo" href="index.html" aria-label="LAVASOME 홈">
+      <img class="l-d" src="media/logo-d.png" alt="LAVASOME" width="720" height="141">
+      <img class="l-w" src="media/logo-w.png" alt="" width="720" height="141">
+    </a>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <div class="gnb__i">
+        <a href="brand.html"><span>브랜드</span></a>
+        <div class="gnb__sub"><a href="brand.html">브랜드 스토리</a><a href="news.html">브랜드 소식</a></div>
+      </div>
+      <div class="gnb__i"><a href="products.html" aria-current="page"><span>제품</span></a></div>
+      <div class="gnb__i">
+        <a href="faq.html"><span>고객지원</span></a>
+        <div class="gnb__sub"><a href="faq.html">자주 묻는 질문</a><a href="notice.html">공지사항</a></div>
+      </div>
+    </nav>
+    <div class="hdr__util">
+      <details class="lang" data-lang>
+        <summary aria-label="나라 / 언어 선택, 현재 한국 / 한국어">KR<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+        <ul>
+          <li><a href="products.html" aria-current="true">한국 / 한국어</a></li>
+          <li><a href="../en/products.html" hreflang="en" lang="en">Global / English</a></li>
+        </ul>
+      </details>
+      <a class="ico" href="https://lavasome.co.kr/myshop/index.html" target="_blank" rel="noopener" aria-label="마이페이지 (공식몰)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2.2-7 5v1h14v-1c0-2.8-3-5-7-5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="ico" href="https://lavasome.co.kr/order/basket.html" target="_blank" rel="noopener" aria-label="장바구니 (공식몰)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mnav" aria-label="메뉴 열기"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+  <ul>
+    <li><a href="brand.html">브랜드 <small>Brand</small></a>
+      <div class="mnav__sub"><a href="brand.html">브랜드 스토리</a><a href="news.html">브랜드 소식</a></div></li>
+    <li><a href="products.html" aria-current="page">제품 <small>Products</small></a></li>
+    <li><a href="faq.html">고객지원 <small>Support</small></a>
+      <div class="mnav__sub"><a href="faq.html">자주 묻는 질문</a><a href="notice.html">공지사항</a></div></li>
+  </ul>
+  <div class="mnav__foot">
+    <span><a href="products.html" aria-current="true">KR</a> &nbsp;/&nbsp; <a href="../en/products.html" lang="en">EN</a></span>
+    <a href="tel:15446743">1544-6743</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <!-- ══ 전체 제품 ══
+       홈의 "전체 제품 보기"와 메뉴 "제품"이 여기로 온다. 각 제품의 id 는 버전1과 같다(#vita-c-plus 등).
+       제품 사진은 버전1과 같은 실물 컷(../assets/img/products). 바탕 #EEEDEB 에 맞춰 판을 깔아 사진 경계가 보이지 않게 했다.
+       분류는 피드백(2026.10 · 10)대로 제품 종류 셋(앰플 · 클렌저 · 선케어)만 둔다. -->
+  <section class="pi" aria-labelledby="pi-t">
+    <div class="wrap pi__grid">
+      <p class="kicker pi__k">Products</p>
+      <h1 class="kr-display pi__h" id="pi-t" data-split>숫자로 말하는<br>일곱 가지 처방</h1>
+      <p class="lede pi__lede" data-rv data-delay="300">앰플부터 클렌저, 선케어까지 라바섬의 제품입니다.<br>제주에서 찾은 원료를 피부 과학으로 완성했고, 핵심 성분은 함량으로 밝힙니다.</p>
+    </div>
+    <nav class="shelf" aria-label="제품 바로가기">
+      <ul role="list">
+      <li style="--i:0"><a href="#vita-c-plus" class="shelf__it">
+        <span class="shelf__img"><img src="../assets/img/products/vita-c-plus.jpg" alt="" width="1000" height="1250" decoding="async"></span>
+        <span class="shelf__cap"><b>Vita-C Plus</b><span>미백</span></span>
+      </a></li>
+      <li style="--i:1"><a href="#calming-50" class="shelf__it">
+        <span class="shelf__img"><img src="../assets/img/products/calming-50.jpg" alt="" width="1000" height="1250" decoding="async"></span>
+        <span class="shelf__cap"><b>Calming 50</b><span>진정</span></span>
+      </a></li>
+      <li style="--i:2"><a href="#pdrn-1k" class="shelf__it">
+        <span class="shelf__img"><img src="../assets/img/products/pdrn-1k.jpg" alt="" width="1000" height="1250" decoding="async"></span>
+        <span class="shelf__cap"><b>PDRN 1K</b><span>탄력</span></span>
+      </a></li>
+      <li style="--i:3"><a href="#glutathione-20k" class="shelf__it">
+        <span class="shelf__img"><img src="../assets/img/products/glutathione-20k.jpg" alt="" width="1000" height="1250" decoding="async"></span>
+        <span class="shelf__cap"><b>글루타티온 20K</b><span>광채</span></span>
+      </a></li>
+      <li style="--i:4"><a href="#ha90" class="shelf__it">
+        <span class="shelf__img"><img src="../assets/img/products/ha90.jpg" alt="" width="1000" height="1250" decoding="async"></span>
+        <span class="shelf__cap"><b>HA 90</b><span>수분</span></span>
+      </a></li>
+      <li style="--i:5"><a href="#sunscreen" class="shelf__it">
+        <span class="shelf__img"><img src="../assets/img/products/sunscreen.jpg" alt="" width="1000" height="1250" decoding="async"></span>
+        <span class="shelf__cap"><b>퓨어 선스크린</b><span>일상 보호</span></span>
+      </a></li>
+      <li style="--i:6"><a href="#green-tea-cleanser" class="shelf__it">
+        <span class="shelf__img"><img src="../assets/img/products/green-tea-cleanser.jpg" alt="" width="1000" height="1250" decoding="async"></span>
+        <span class="shelf__cap"><b>녹차잎 클렌저</b><span>클렌징</span></span>
+      </a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section class="plx" aria-label="제품 목록" data-filter-root>
+    <div class="pf" role="group" aria-label="제품 종류로 고르기">
+      <div class="pf__in">
+        <button class="pf__b" type="button" data-filter="all" aria-pressed="true">전체<sup>7</sup></button>
+        <button class="pf__b" type="button" data-filter="ampoule" aria-pressed="false">앰플<sup>5</sup></button>
+        <button class="pf__b" type="button" data-filter="cleanser" aria-pressed="false">클렌저<sup>1</sup></button>
+        <button class="pf__b" type="button" data-filter="sun" aria-pressed="false">선케어<sup>1</sup></button>
+      </div>
+      <p class="sr" aria-live="polite" data-filter-status>전체 7개 제품</p>
+    </div>
+
+    <div class="wrap plx__list">
+      <article class="pr pr--a pr--feat" id="vita-c-plus" data-cat="ampoule" aria-labelledby="vita-c-plus-t">
+        <figure class="pr__shot" data-rv="clip"><span class="pr__badge">Best</span><img src="../assets/img/products/vita-c-plus.jpg" alt="라바섬 Vita-C Plus Ampoule 제품 이미지" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <div class="pr__body">
+          <p class="pr__ben" data-rv>미백 <em>Brightening</em></p>
+          <h2 class="pr__name" id="vita-c-plus-t" data-rv data-delay="80">Vita-C Plus Ampoule</h2>
+          <p class="pr__fig" aria-label="순수 비타민 C 13.5%"><span class="pr__figin"><span class="pr__pre" aria-hidden="true">순수 비타민 C</span><span class="pr__numw" aria-hidden="true"><span class="pr__num num" data-count="13.5" data-dec="1">13.5</span><span class="pr__unit">%</span></span></span></p>
+          <p class="pr__desc" data-rv data-delay="120">순수 비타민C를 무수 처방으로 안정화한 고농도 앰플.</p>
+          <dl class="pr__meta" data-rv data-delay="160"><div><dt>종류</dt><dd>앰플</dd></div><div><dt>용량</dt><dd>5ml × 4ea</dd></div><div><dt>핵심 수치</dt><dd>순수 비타민 C 13.5%</dd></div></dl>
+          <p class="pr__cta" data-rv data-delay="200"><a class="btn" href="https://lavasome.co.kr/product/%EB%B9%84%ED%83%80c-%ED%94%8C%EB%9F%AC%EC%8A%A4-%EC%95%B0%ED%94%8C-5ml4ea-1box/72/" target="_blank" rel="noopener">공식몰에서 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h10v10M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr">(새 창)</span></a></p>
+        </div>
+      </article>
+      <article class="pr pr--b" id="calming-50" data-cat="ampoule" aria-labelledby="calming-50-t">
+        <figure class="pr__shot" data-rv="clip"><img src="../assets/img/products/calming-50.jpg" alt="라바섬 Calming 50 제품 이미지" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <div class="pr__body">
+          <p class="pr__ben" data-rv>진정 <em>Soothing</em></p>
+          <h2 class="pr__name" id="calming-50-t" data-rv data-delay="80">Calming 50</h2>
+          <p class="pr__fig" aria-label="병풀잎수 50%"><span class="pr__figin"><span class="pr__pre" aria-hidden="true">병풀잎수</span><span class="pr__numw" aria-hidden="true"><span class="pr__num num" data-count="50" data-dec="0">50</span><span class="pr__unit">%</span></span></span></p>
+          <p class="pr__desc" data-rv data-delay="120">자극 요인을 덜어내는 데 초점을 맞춘 진정 라인.</p>
+          <dl class="pr__meta" data-rv data-delay="160"><div><dt>종류</dt><dd>앰플</dd></div><div><dt>용량</dt><dd>30ml</dd></div><div><dt>핵심 수치</dt><dd>병풀잎수 50%</dd></div></dl>
+          <p class="pr__cta" data-rv data-delay="200"><a class="btn" href="https://lavasome.co.kr/product/%EC%B9%B4%EB%B0%8D-50-%EC%95%B0%ED%94%8C-30ml/94/" target="_blank" rel="noopener">공식몰에서 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h10v10M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr">(새 창)</span></a></p>
+        </div>
+      </article>
+      <article class="pr pr--a" id="pdrn-1k" data-cat="ampoule" aria-labelledby="pdrn-1k-t">
+        <figure class="pr__shot" data-rv="clip"><img src="../assets/img/products/pdrn-1k.jpg" alt="라바섬 PDRN 1K 제품 이미지" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <div class="pr__body">
+          <p class="pr__ben" data-rv>탄력 <em>Firming</em></p>
+          <h2 class="pr__name" id="pdrn-1k-t" data-rv data-delay="80">PDRN 1K</h2>
+          <p class="pr__fig" aria-label="PDRN 1,000ppm"><span class="pr__figin"><span class="pr__pre" aria-hidden="true">PDRN</span><span class="pr__numw" aria-hidden="true"><span class="pr__num num" data-count="1000" data-dec="0">1,000</span><span class="pr__unit">ppm</span></span></span></p>
+          <p class="pr__desc" data-rv data-delay="120">밀도와 탄력의 조건을 다루는 집중 케어.</p>
+          <dl class="pr__meta" data-rv data-delay="160"><div><dt>종류</dt><dd>앰플</dd></div><div><dt>용량</dt><dd>30ml</dd></div><div><dt>핵심 수치</dt><dd>PDRN 1,000ppm</dd></div></dl>
+          <p class="pr__cta" data-rv data-delay="200"><a class="btn" href="https://lavasome.co.kr/product/pdrn-1k-%EC%95%B0%ED%94%8C-30ml/93/" target="_blank" rel="noopener">공식몰에서 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h10v10M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr">(새 창)</span></a></p>
+        </div>
+      </article>
+      <!-- (10.21 피드백 05) 바쿠치올 5K 미판매 → 글루타티온 20K. 공식몰 상품 주소를 받으면 href 교체 -->
+      <article class="pr pr--b" id="glutathione-20k" data-cat="ampoule" aria-labelledby="glutathione-20k-t">
+        <figure class="pr__shot" data-rv="clip"><img src="../assets/img/products/glutathione-20k.jpg" alt="라바섬 글루타티온 20K 제품 이미지" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <div class="pr__body">
+          <p class="pr__ben" data-rv>광채 <em>Radiance</em></p>
+          <h2 class="pr__name" id="glutathione-20k-t" data-rv data-delay="80">글루타티온 20K</h2>
+          <p class="pr__fig" aria-label="글루타티온 20,000ppm"><span class="pr__figin"><span class="pr__pre" aria-hidden="true">글루타티온</span><span class="pr__numw" aria-hidden="true"><span class="pr__num num" data-count="20000" data-dec="0">20,000</span><span class="pr__unit">ppm</span></span></span></p>
+          <p class="pr__desc" data-rv data-delay="120">맑고 균일한 피부 톤을 위한 항산화 성분.</p>
+          <dl class="pr__meta" data-rv data-delay="160"><div><dt>종류</dt><dd>앰플</dd></div><div><dt>핵심 수치</dt><dd>글루타티온 20,000ppm</dd></div></dl>
+          <p class="pr__cta" data-rv data-delay="200"><a class="btn" href="https://lavasome.co.kr/product/search.html?keyword=%EA%B8%80%EB%A3%A8%ED%83%80%ED%8B%B0%EC%98%A8" target="_blank" rel="noopener">공식몰에서 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h10v10M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr">(새 창)</span></a></p>
+        </div>
+      </article>
+      <article class="pr pr--a" id="ha90" data-cat="ampoule" aria-labelledby="ha90-t">
+        <figure class="pr__shot" data-rv="clip"><img src="../assets/img/products/ha90.jpg" alt="라바섬 HA 90 제품 이미지" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <div class="pr__body">
+          <p class="pr__ben" data-rv>수분 <em>Hydration</em></p>
+          <h2 class="pr__name" id="ha90-t" data-rv data-delay="80">HA 90</h2>
+          <p class="pr__fig" aria-label="히알루론산 90%"><span class="pr__figin"><span class="pr__pre" aria-hidden="true">히알루론산</span><span class="pr__numw" aria-hidden="true"><span class="pr__num num" data-count="90" data-dec="0">90</span><span class="pr__unit">%</span></span></span></p>
+          <p class="pr__desc" data-rv data-delay="120">수분 보유력을 유지하며 결을 정리합니다.</p>
+          <dl class="pr__meta" data-rv data-delay="160"><div><dt>종류</dt><dd>앰플</dd></div><div><dt>용량</dt><dd>30ml</dd></div><div><dt>핵심 수치</dt><dd>히알루론산 90%</dd></div></dl>
+          <p class="pr__cta" data-rv data-delay="200"><a class="btn" href="https://lavasome.co.kr/product/%EC%97%90%EC%9D%B4%EC%B9%98%EC%97%90%EC%9D%B4-90-%EC%95%B0%ED%94%8C-30ml/97/" target="_blank" rel="noopener">공식몰에서 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h10v10M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr">(새 창)</span></a></p>
+        </div>
+      </article>
+      <article class="pr pr--b" id="sunscreen" data-cat="sun" aria-labelledby="sunscreen-t">
+        <figure class="pr__shot" data-rv="clip"><img src="../assets/img/products/sunscreen.jpg" alt="라바섬 퓨어 선스크린 제품 이미지" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <div class="pr__body">
+          <p class="pr__ben" data-rv>일상 보호 <em>Daily shield</em></p>
+          <h2 class="pr__name" id="sunscreen-t" data-rv data-delay="80">퓨어 선스크린</h2>
+          <p class="pr__fig" aria-label="SPF50+ PA++++"><span class="pr__figin"><span class="pr__pre" aria-hidden="true">SPF</span><span class="pr__numw" aria-hidden="true"><span class="pr__num num" data-count="50" data-dec="0">50</span><span class="pr__unit">+</span></span><span aria-hidden="true" class="pr__post">PA++++</span></span></p>
+          <p class="pr__desc" data-rv data-delay="120">매일 쓰기 위한 가벼운 마무리.</p>
+          <dl class="pr__meta" data-rv data-delay="160"><div><dt>종류</dt><dd>선케어</dd></div><div><dt>용량</dt><dd>35ml</dd></div><div><dt>핵심 수치</dt><dd>SPF50+ PA++++</dd></div></dl>
+          <p class="pr__cta" data-rv data-delay="200"><a class="btn" href="https://lavasome.co.kr/product/%ED%93%A8%EC%96%B4-%EC%84%A0%EC%8A%A4%ED%81%AC%EB%A6%B0-35ml/55/" target="_blank" rel="noopener">공식몰에서 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h10v10M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr">(새 창)</span></a></p>
+        </div>
+      </article>
+      <!-- pH 4.5~5.0 약산성 — 10.21 피드백 06 표기 -->
+      <article class="pr pr--a" id="green-tea-cleanser" data-cat="cleanser" aria-labelledby="green-tea-cleanser-t">
+        <figure class="pr__shot" data-rv="clip"><img src="../assets/img/products/green-tea-cleanser.jpg" alt="라바섬 녹차잎 앰플 클렌저 제품 이미지" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <div class="pr__body">
+          <p class="pr__ben" data-rv>클렌징 <em>Cleansing</em></p>
+          <h2 class="pr__name" id="green-tea-cleanser-t" data-rv data-delay="80">녹차잎 앰플 클렌저</h2>
+          <p class="pr__fig" aria-label="pH4.5~5.0 약산성"><span class="pr__figin"><span class="pr__pre" aria-hidden="true">pH</span><span class="pr__numw" aria-hidden="true"><span class="pr__num num">4.5–5.0</span><span class="pr__unit"></span></span><span aria-hidden="true" class="pr__post">약산성</span></span></p>
+          <p class="pr__desc" data-rv data-delay="120">자극은 덜고 노폐물은 깨끗하게 덜어내는 약산성 클렌저.</p>
+          <dl class="pr__meta" data-rv data-delay="160"><div><dt>종류</dt><dd>클렌저</dd></div><div><dt>용량</dt><dd>295ml</dd></div><div><dt>핵심 수치</dt><dd>pH4.5~5.0 약산성</dd></div></dl>
+          <p class="pr__cta" data-rv data-delay="200"><a class="btn" href="https://lavasome.co.kr/product/%EB%85%B9%EC%B0%A8%EC%9E%8E-%EC%95%B0%ED%94%8C-%ED%81%B4%EB%A0%8C%EC%A0%80-295ml/92/" target="_blank" rel="noopener">공식몰에서 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h10v10M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr">(새 창)</span></a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="pend dark grain" aria-labelledby="pend-t" data-hdr-dark>
+    <div class="wrap pend__grid">
+      <div class="pend__head">
+        <p class="kicker">More to know</p>
+        <h2 class="kr-display pend__h" id="pend-t" data-split>원료와 처방이<br>궁금하다면</h2>
+      </div>
+      <a class="pend__card pend__card--ing" href="brand.html#ingredients">
+        <figure data-rv="clip"><img src="media/stone-s.jpg" alt="" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        <span class="pend__t"><b>무엇을 고르는가</b><span>제주 용암해수, 백년초, 순수 비타민 C — 라바섬이 고른 원료 이야기</span><span class="ulink">원료 보기</span></span>
+      </a>
+      <a class="pend__card pend__card--cp" href="notice.html#welcome-coupon">
+        <figure data-rv="clip" data-delay="120"><img src="../assets/img/event/welcome-coupon-card.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <span class="pend__t"><b>신규회원 최대 30,000원</b><span>가입 즉시 5,000원, 구매 금액에 따라 10,000원과 15,000원 쿠폰을 드립니다.</span><span class="ulink">쿠폰 안내 보기</span></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr grain">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <p class="ftr__lead">제주의 자연에서 시작된<br>과학적 스킨케어<em>Beauty from Jeju, value for all</em></p>
+      </div>
+      <div class="ftr__col">
+        <h3>둘러보기</h3>
+        <ul>
+          <li><a href="brand.html">브랜드 스토리</a></li>
+          <li><a href="products.html">제품</a></li>
+          <li><a href="news.html">브랜드 소식</a></li>
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="faq.html">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h3>공식몰</h3>
+        <ul>
+          <li><a href="https://lavasome.co.kr/" target="_blank" rel="noopener">lavasome.co.kr</a></li>
+          <li><a href="https://lavasome.co.kr/member/agreement.html" target="_blank" rel="noopener">이용약관</a></li>
+          <li><a href="https://lavasome.co.kr/shopinfo/guide.html" target="_blank" rel="noopener">이용안내</a></li>
+          <li><a href="https://lavasome.co.kr/member/privacy.html" target="_blank" rel="noopener"><b>개인정보처리방침</b></a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h3>고객센터</h3>
+        <a class="ftr__tel" href="tel:15446743">1544-6743</a>
+        <p class="ftr__hours">평일 09:00–18:00 · 점심 12:00–13:00<br>토·일·공휴일 휴무</p>
+        <div class="ftr__sns">
+          <a href="https://www.instagram.com/lavasome_official/" target="_blank" rel="noopener" aria-label="라바섬 인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a>
+          <a href="https://pf.kakao.com/_Gxfxclb" target="_blank" rel="noopener" aria-label="라바섬 카카오채널"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 10.9c0 2.4 1.7 4.6 4.2 5.8L6.4 20l3.5-2.1c.7.1 1.4.2 2.1.2 5 0 9-3.1 9-6.9S17 4 12 4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+          <a href="https://www.youtube.com/@Lavasome_official" target="_blank" rel="noopener" aria-label="라바섬 유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 9.6v4.8l4-2.4-4-2.4Z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr__mark" aria-hidden="true"><img src="media/word-w.png" alt="" width="2400" height="365" loading="lazy"></div>
+  <div class="wrap">
+    <div class="ftr__biz">
+      <span><b>상호</b>주식회사 라바섬</span>
+      <span><b>대표</b>임희경</span>
+      <span><b>사업자등록번호</b>356-81-02119</span>
+      <span><b>통신판매업</b>제 2021-서울성북-0827호</span>
+      <span><b>주소</b>서울특별시 성북구 한천로 553 (석관동) 4층</span>
+      <span><b>개인정보보호책임자</b>선명원 (<a href="mailto:lavasome_korea@naver.com">lavasome_korea@naver.com</a>)</span>
+    </div>
+    <div class="ftr__legal">
+      <p>화장품법상 표시·광고 범위 내에서 표기합니다.</p>
+      <p>© <span data-year>2026</span> LAVASOME</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/v3.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/products.js"></script>
+</body>
+</html>
