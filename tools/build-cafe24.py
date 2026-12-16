@@ -24,6 +24,21 @@ EN_BASE = os.environ.get('EN_BASE', '/shop2')
 PAGES = ['index.html', 'brand.html', 'news.html', 'notice.html', 'products.html', 'faq.html', 'event.html']
 PAGE_RE = '|'.join(re.escape(p[:-5]) for p in PAGES)
 
+GLUTATHIONE_20K = 91   # 카페24 상품번호(글루타티온 20K 앰플 30ml)
+
+# 로그인 상태에 따라 카페24가 한쪽만 보여 준다(module="Layout_stateLogoff/Logon")
+MEMBER = {
+    'kr': ('로그인', '회원가입', '로그아웃'),
+    'en': ('Log in', 'Join', 'Log out'),
+}
+MEMBER_CSS = '''<style>
+.util__mem { display: flex; gap: 14px; font-size: 13px; white-space: nowrap; }
+.util__mem a { color: inherit; opacity: .85; }
+.util__mem a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+a.util__ico { cursor: pointer; color: inherit; }
+@media (max-width: 760px) { .util__mem { gap: 10px; font-size: 12px; } }
+</style>'''
+
 UTIL = {
     'kr': ('마이페이지', '장바구니'),
     'en': ('My page', 'Cart'),
@@ -52,6 +67,14 @@ def convert(src, lang):
         s = re.sub(rf'(href="|url=)\.\./({PAGE_RE})\.html(#[^"]*)?', lambda m: m.group(1) + page_url(other, m.group(2), m.group(3) or ''), s)
     # 같은 쇼핑몰 안의 링크는 상대 경로로 둔다 — 미리보기(/skin-skinNN/)에서도, 대표 디자인이 된 뒤(/)에도 맞는다
 
+    # 2-1) 공식몰 링크 → 이 쇼핑몰(국문 /, 영문 /shop2/) 기준. 상품은 번호로 연결해 언어별 상품 페이지가 뜨게 한다
+    shop = '/' if lang == 'kr' else '/shop2/'
+    s = re.sub(r'https://lavasome\.co\.kr/product/search\.html\?keyword=%EA%B8%80%EB%A3%A8%ED%83%80%ED%8B%B0%EC%98%A8', f'{shop}product/detail.html?product_no={GLUTATHIONE_20K}', s)
+    s = re.sub(r'https://lavasome\.co\.kr/product/[^"]*?/(\d+)/', lambda m: f'{shop}product/detail.html?product_no={m.group(1)}', s)
+    s = s.replace('https://lavasome.co.kr/', shop)
+    # 홈 제품 카드의 글루타티온 20K → 상품 페이지(91)
+    s = s.replace('<a class="pcar__card" href="products.html#glutathione-20k">', f'<a class="pcar__card" href="{shop}product/detail.html?product_no={GLUTATHIONE_20K}">')
+
     # 3) 마이페이지 · 장바구니 → 카페24 기본 페이지
     my, cart = UTIL[lang]
     icons = re.findall(r'<span class="util__ico"[^>]*>.*?</span>', s, flags=re.S)
@@ -59,12 +82,16 @@ def convert(src, lang):
         for ico, (href, label) in zip(icons, [('myshop/index.html', my), ('order/basket.html', cart)]):
             svg = re.search(r'<svg.*?</svg>', ico, flags=re.S).group(0)
             s = s.replace(ico, f'<a class="util__ico" href="{href}" aria-label="{label}" title="{label}">\n        {svg}\n      </a>', 1)
+    li, jo, lo = MEMBER[lang]
+    mem = (f'<div class="util__mem" module="Layout_stateLogoff"><a href="member/login.html">{li}</a><a href="member/agreement.html">{jo}</a></div>'
+           f'<div class="util__mem" module="Layout_stateLogon"><a href="exec/front/Member/logout/">{lo}</a></div>\n      ')
+    s = s.replace('<a class="util__ico" href="myshop/index.html"', mem + '<a class="util__ico" href="myshop/index.html"', 1)
 
     # 4) 완전한 문서로 감싸기 — 카페24가 <head> 에 공통 스크립트를 넣을 수 있게
     m = re.search(r'\n(?=<(?:a class="skip-link"|header[\s>]|p[\s>]|main[\s>]))', s)
     head, body = (s[:m.start()], s[m.start():]) if m else (s, '')
     html_lang = 'ko' if lang == 'kr' else 'en'
-    return f'<!DOCTYPE html>\n<html lang="{html_lang}">\n<head>\n{head.strip()}\n</head>\n<body>\n{body.strip()}\n</body>\n</html>\n'
+    return f'<!DOCTYPE html>\n<html lang="{html_lang}">\n<head>\n{head.strip()}\n{MEMBER_CSS}\n</head>\n<body>\n{body.strip()}\n</body>\n</html>\n'
 
 
 def main():
@@ -76,7 +103,7 @@ def main():
         for lang, src in (('kr', os.path.join(ROOT, page)), ('en', os.path.join(ROOT, 'en', page))):
             html = convert(src, lang)
             # 상대 경로가 남았는지 확인
-            for ref in re.findall(r'(?:src|href)="(?!https?:|/|#|mailto:|tel:|data:|myshop/|order/|(?:'+PAGE_RE+r')\.html)([^"]+)"', html):
+            for ref in re.findall(r'(?:src|href)="(?!https?:|/|#|mailto:|tel:|data:|myshop/|order/|member/|exec/|(?:'+PAGE_RE+r')\.html)([^"]+)"', html):
                 left.append(f'{lang}/{page}: {ref}')
             open(os.path.join(out[lang], page), 'w', encoding='utf-8').write(html)
     print('완료:', ', '.join(PAGES), '→ cafe24/kr, cafe24/en')
