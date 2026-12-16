@@ -687,7 +687,7 @@ em, i { font-style: normal; }
    헤더 아래에 띄우고, 좁은 화면에서는 화면 폭에 맞춰 가운데에 둔다. */
 .app-smart-popup {
   position: fixed !important; left: 24px !important; top: 92px !important; margin: 0 !important;
-  max-width: calc(100vw - 32px) !important; border-radius: 10px; overflow: hidden;
+  width: min(420px, calc(100vw - 48px)) !important; max-width: calc(100vw - 32px) !important; border-radius: 10px; overflow: hidden;
   box-shadow: 0 24px 60px -20px rgba(26, 25, 23, .45), 0 0 0 1px rgba(26, 25, 23, .08);
 }
 .app-smart-popup > div, .app-smart-popup .smart-popup-img { width: auto !important; max-width: 100% !important; }
