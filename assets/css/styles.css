@@ -669,3 +669,20 @@ em, i { font-style: normal; }
   .reveal { opacity: 1; translate: none; transition: none; }
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ── 카페24 스마트 팝업(웰컴 쿠폰 등) ──────────────────────────
+   카페24에 올린 페이지에서만 생긴다(쇼핑몰 앱이 넣는 요소). 기본은 500px 고정 폭이라
+   휴대폰에서 화면 밖으로 나가 페이지 전체가 옆으로 밀렸다. 헤더를 가리지 않게
+   헤더 아래에 띄우고, 좁은 화면에서는 화면 폭에 맞춰 가운데에 둔다. */
+.app-smart-popup {
+  position: fixed !important; left: 24px !important; top: 92px !important; margin: 0 !important;
+  max-width: calc(100vw - 32px) !important; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 24px 60px -20px rgba(26, 25, 23, .45), 0 0 0 1px rgba(26, 25, 23, .08);
+}
+.app-smart-popup > div, .app-smart-popup .smart-popup-img { width: auto !important; max-width: 100% !important; }
+.app-smart-popup img { display: block; width: 100% !important; max-width: 100% !important; height: auto !important; }
+.app-smart-popup .smart-popup-btns { display: flex !important; width: 100% !important; }
+.app-smart-popup .smart-popup-btns button { flex: 1 1 50%; width: auto !important; min-height: 48px; font-size: 13px; }
+@media (max-width: 560px) {
+  .app-smart-popup { left: 16px !important; right: 16px !important; top: 50% !important; width: auto !important; transform: translateY(-50%); }
+}
