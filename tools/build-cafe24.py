@@ -16,8 +16,11 @@ import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSET_BASE = 'https://seokbon12-jpg.github.io/lavasome/'
-KR_BASE = os.environ.get('KR_BASE', '')            # 국문몰 주소(같은 몰이면 빈 문자열)
-EN_BASE = os.environ.get('EN_BASE', '/en')         # 영문몰 주소
+# 국문↔영문 전환 링크가 가리킬 쇼핑몰 주소.
+#   미리보기(복사본 확인용): KR_BASE=/skin-skin20 EN_BASE=/shop2/skin-skin21 python3 tools/build-cafe24.py
+#   대표 디자인 적용 후:      기본값 그대로(국문 /, 영문 /shop2)
+KR_BASE = os.environ.get('KR_BASE', '')
+EN_BASE = os.environ.get('EN_BASE', '/shop2')
 PAGES = ['index.html', 'brand.html', 'news.html', 'notice.html', 'products.html', 'faq.html', 'event.html']
 PAGE_RE = '|'.join(re.escape(p[:-5]) for p in PAGES)
 
@@ -47,13 +50,13 @@ def convert(src, lang):
         s = re.sub(rf'(href="|url=)en/({PAGE_RE})\.html(#[^"]*)?', lambda m: m.group(1) + page_url(other, m.group(2), m.group(3) or ''), s)
     else:
         s = re.sub(rf'(href="|url=)\.\./({PAGE_RE})\.html(#[^"]*)?', lambda m: m.group(1) + page_url(other, m.group(2), m.group(3) or ''), s)
-    s = re.sub(rf'(href="|url=)({PAGE_RE})\.html(#[^"]*)?', lambda m: m.group(1) + page_url(own, m.group(2), m.group(3) or ''), s)
+    # 같은 쇼핑몰 안의 링크는 상대 경로로 둔다 — 미리보기(/skin-skinNN/)에서도, 대표 디자인이 된 뒤(/)에도 맞는다
 
     # 3) 마이페이지 · 장바구니 → 카페24 기본 페이지
     my, cart = UTIL[lang]
     icons = re.findall(r'<span class="util__ico"[^>]*>.*?</span>', s, flags=re.S)
     if len(icons) == 2:
-        for ico, (href, label) in zip(icons, [('/myshop/index.html', my), ('/order/basket.html', cart)]):
+        for ico, (href, label) in zip(icons, [('myshop/index.html', my), ('order/basket.html', cart)]):
             svg = re.search(r'<svg.*?</svg>', ico, flags=re.S).group(0)
             s = s.replace(ico, f'<a class="util__ico" href="{href}" aria-label="{label}" title="{label}">\n        {svg}\n      </a>', 1)
 
@@ -73,7 +76,7 @@ def main():
         for lang, src in (('kr', os.path.join(ROOT, page)), ('en', os.path.join(ROOT, 'en', page))):
             html = convert(src, lang)
             # 상대 경로가 남았는지 확인
-            for ref in re.findall(r'(?:src|href)="(?!https?:|/|#|mailto:|tel:|data:)([^"]+)"', html):
+            for ref in re.findall(r'(?:src|href)="(?!https?:|/|#|mailto:|tel:|data:|myshop/|order/|(?:'+PAGE_RE+r')\.html)([^"]+)"', html):
                 left.append(f'{lang}/{page}: {ref}')
             open(os.path.join(out[lang], page), 'w', encoding='utf-8').write(html)
     print('완료:', ', '.join(PAGES), '→ cafe24/kr, cafe24/en')
